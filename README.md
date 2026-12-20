@@ -19,9 +19,10 @@ C/
         └── Single Linked List
     └── Double Linked List
     └── Singular Linked List
-        └── main.c
-        └── singular_list.c
-        └── singular_list.h
+        └── outputs
+        └── main.c              # main file
+        └── singular_list.c     # the singular list functions file
+        └── singular_list.h     $ the header file
 Python/                     # not yet uploaded I think because there are no files currently
 
 ```

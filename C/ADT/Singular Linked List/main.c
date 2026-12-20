@@ -8,5 +8,6 @@ int main() {
     printf("Empty list: ");
     printList(head);
 
+    
     return 0;
 }
