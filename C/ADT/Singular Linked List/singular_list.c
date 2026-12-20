@@ -10,7 +10,8 @@
 // └── returns NULL if malloc fails
 Node* createNode(int input_value){
     // allocate the memory for the node
-    Node* new_node = (Node*)malloc(sizeof(Node*));
+    // i honestly just knew that you can do this lol
+    Node* new_node = malloc(sizeof(*new_node));
 
     // check if the allocation works
     if (new_node == NULL) {
@@ -36,16 +37,47 @@ void addFront(Node** head, int input_value){
     // make a new node for that data value
     Node* new_node = createNode(input_value);
 
-    // update the position, first assign the next_node to head 
-    // then change head to the newest node that is at the front
-    new_node->next_node = *head;
-    *head = new_node;
+    // check if it's not null
+    if (new_node != NULL) {
+        // update the position, first assign the next_node to head 
+        // then change head to the newest node that is at the front
+        new_node->next_node = *head;
+        *head = new_node;
+    }
 }
 
 // void addEnd(Node** head, int input_value)
 // └── inserts a new node at the tail, walks the list to find the last node
 // └── careful: the list might be empty
-void addEnd(Node** head, int input_value);
+void addEnd(Node** head, int input_value){
+    // make a new node for that data value
+    Node* new_node = createNode(input_value);
+
+    // check if it's not null
+    if (new_node != NULL) {
+
+        // check if the current list is empty
+        if (*head == NULL) {
+            // if it is, then the update the curren head into the new_node
+            *head = new_node;
+            
+            // return here is used to break the if so that it ends
+            return;
+        }
+
+        // add a helper traverser
+        Node* current_position = *head;
+
+        // while do until the current_position = NULL
+        while (current_position->next_node != NULL) {
+            // so if the next next node is not NULL, then the next pointer moves to the next node
+            current_position = current_position->next_node;
+        }
+
+        // connect the empty position with the node that will be added
+        current_position->next_node = new_node;
+    }
+}
 
 // int addAt(Node** head, int index, int input_value) -> 1 on success, 0 on fail
 // └── inserts a new node at the given index (0 = front)
@@ -123,7 +155,26 @@ int getMin(Node* head);
 
 // void printList(Node* head)
 // └── prints the list like: 1 -> 2 -> 3 -> NULL
-void printList(Node* head);
+void printList(Node* head){
+    // make a pointer that moves to the end
+    Node* pointer = head;
+
+    printf("[");
+
+    // do the traversal
+    while (pointer != NULL) {
+        printf("%d", pointer->value);
+
+        if (pointer->next_node != NULL) {
+            printf(", ");
+        }
+
+        // go to the next node
+        pointer = pointer->next_node;
+    }
+
+    printf("]\n");
+}
 
 
 /* ---------- UPDATE ---------- */
