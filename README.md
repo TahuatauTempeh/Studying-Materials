@@ -12,11 +12,16 @@ You can view this repo and clone it if you want but I don't know if that will he
 C/
 └── ADT
     └── Circular Linked List
-        └── linked_list.c   # the linked list functions
-        └── linked_list.h   # the header file for the linked_list.c
-        └── main.c          # the main file to run and compile
+        └── Double Linked List
+            └── linked_list.c   # the linked list functions
+            └── linked_list.h   # the header file for the linked_list.c
+            └── main.c          # the main file to run and compile
+        └── Single Linked List
     └── Double Linked List
     └── Singular Linked List
+        └── main.c
+        └── singular_list.c
+        └── singular_list.h
 Python/                     # not yet uploaded I think because there are no files currently
 
 ```

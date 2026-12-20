@@ -1,21 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
-
-// the linked list structure
-// the list is shaped like this 
-// [pointer to previous node, value, pointer to the next node]
-typedef struct Node {
-    struct Node* prev_node;
-    int value;
-    struct Node* next_node;
-} Node;
+#include "linked_list.h"
 
 // functions
 
-// createNode: a procedure that makes a new node
+// createNode: a function that makes a new node
 // inputs integer as the node value
 // outputs a new node that is not connected to anything
-void createNode(int input_value){
+Node* createNode(int input_value){
     // first, allocate the memory
     Node* new_node = (Node*)malloc(sizeof(Node));
 
@@ -28,5 +20,12 @@ void createNode(int input_value){
 
     // then after that, assign the input_value to the val.
     new_node->value = input_value;
+    // since it's a new node, set the prev_node and next_node to NULL since it's not yet connected
+    new_node->prev_node = NULL;
+    new_node->next_node = NULL;
 
+    // then returns the new node
+    return new_node;
 }
+
+// insertEnd()
